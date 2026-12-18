@@ -52,7 +52,7 @@ def cmd_quant(src, dst):
     items = []
     for k in names:
         sh = shape(k)
-        if len(sh) != 2 or 'router' in k:
+        if len(sh) != 2 or 'router' in k:   # norms, routers, LFM2 conv kernels [H,1,3] (bf16), expert_bias (fp32 kept: it decides routing)
             dt = torch.float32 if w[k].dtype == torch.float32 else torch.bfloat16
             items.append((k, dt, sh, lambda c, k=k, dt=dt: get(k).to(dt).contiguous())); continue
         N, K = sh; four = bool(EXP.match(k))

@@ -1,4 +1,4 @@
-"""bench_i8k: libi8k.so vs torch._weight_int8pack_mm (bf16 act) on SmolLM shapes; checks error vs fp32 reference."""
+"""bench_i8k: libi8k.so vs torch._weight_int8pack_mm (bf16 act) on SmolLM2 shapes; checks error vs fp32 reference."""
 import ctypes, os, time, torch
 torch.set_num_threads(4)
 L = ctypes.CDLL(os.path.expanduser('~/llm/lib/libi8k.so'))

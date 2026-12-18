@@ -9,7 +9,7 @@ CONFIRM = True
 DIRECT = True
 ROUTES = [
     (r"^(?:what(?:'s| is)|show(?: me)?|read|get|paste)\s+(?:on\s+|in\s+)?(?:my\s+|the\s+)?clipboard[\s?.!]*$", lambda m: {'action': 'get'}),
-    (r'^copy\s+(.+?)\s+to\s+(?:my\s+|the\s+)?clipboard[\s.!]*$', lambda m: {'action': 'set', 'text': m.group(1).strip("\"'")}),
+    (r'^copy\s+(.+?)\s+to\s+(?:my\s+|the\s+)?clipboard[\s.!]*$', lambda m: {'action': 'set', 'text': m.group(1).strip('"\'')}),
 ]
 def needs_confirm(action='get', text=''):
     return (action or '').lower() in ('set', 'copy', 'write')

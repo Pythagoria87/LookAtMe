@@ -18,7 +18,7 @@ def opts_for(src):
             if 0.0 <= v <= 1.0 and v != cur:
                 vs = f'{v:g}'
                 out.append((f'strength={vs}', f'Set the smoothing strength default from {cur:g} to {vs}.', ('param', 'strength', vs)))
-    p = re.search(r'np\.pad\(x, pad, mode=[\'\"](\w+)[\'\"]\)', src)
+    p = re.search(r'np\.pad\(x, pad, mode=[\'"](\w+)[\'"]\)', src)
     if p:
         other = 'reflect' if p.group(1) == 'edge' else 'edge'
         out.append((f'pad={other}', f'Pad odd-length input with "{other}" instead of "{p.group(1)}".',

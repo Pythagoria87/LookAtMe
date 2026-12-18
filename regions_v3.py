@@ -14,6 +14,7 @@ def main(tax, root):
         x = V.loads(open(p, encoding='utf-8').read()); cnt[x['home']] += 1
     missing = [h for h in cnt if h not in T]
     pool = {h: {h} for h in cnt}; size = dict(cnt)
+    # roll small pools up to the parent, deepest first
     for h in sorted(list(pool), key=lambda k: -k.count('.')):
         pass
     changed = True

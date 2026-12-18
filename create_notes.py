@@ -1,4 +1,4 @@
-"""create_notes: plain-language note creation (\"make a note about sleep\", \"make 5 entries on the topic of X\").
+"""create_notes: plain-language note creation ("make a note about sleep", "make 5 entries on the topic of X").
 Facts: unless the user typed the text, each entry is researched: web_search -> read_page on the top distinct-domain pages ->
 the model extracts claims -> only claims >= DAP_FC_MIN_SOURCES independent sources support are kept (tools/_factcheck.py);
 body + definition are composed from those claims, source URLs go to source/meta.sources, meta.status = verified. Fewer readable

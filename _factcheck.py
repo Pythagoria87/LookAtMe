@@ -26,9 +26,9 @@ def _mod(name):
     sp = importlib.util.spec_from_file_location('dap_fc_' + name, os.path.join(HERE, name + '.py'))
     m = importlib.util.module_from_spec(sp); sp.loader.exec_module(m); return m
 
-QUOTES = "\"'" + chr(96) + ''.join(chr(c) for c in (0x201c, 0x201d, 0x2018, 0x2019, 0x00ab, 0x00bb, 0x2039, 0x203a)) + "()[]{}<>"
+QUOTES = '"\'' + chr(96) + ''.join(chr(c) for c in (0x201c, 0x201d, 0x2018, 0x2019, 0x00ab, 0x00bb, 0x2039, 0x203a)) + '()[]{}<>'
 def clean_topic(s):
-    """Strip surrounding quotes/brackets and punctuation: '\"bobsled\".' -> 'bobsled'."""
+    """Strip surrounding quotes/brackets and punctuation: '"bobsled".' -> 'bobsled'."""
     s = str(s or '').strip()
     prev = None
     while s != prev:

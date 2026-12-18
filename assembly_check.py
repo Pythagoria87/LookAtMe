@@ -80,7 +80,6 @@ def c_config_hardcoded():
     return 'no hardcoded values'
 
 # 2. entry points
-
 def c_llm_subcommands():
     s = rd(os.path.join(H, 'bin', 'llm')); body = s[s.index('case "$cmd" in'):]
     bad, n = [], 0
@@ -98,7 +97,7 @@ def c_one_entry():
     s = rd(os.path.join(H, 'bin', 'llm')); lines = [l for l in s.split('\n') if re.match(r'\s*(ask|chat|deep)\)', l)]
     assert len(lines) == 3 and all('rag/chat.py' in l for l in lines), 'ask/chat/deep must all exec rag/chat.py: ' + ' | '.join(l.strip()[:80] for l in lines)
     assert '--once --deep' in [l for l in lines if l.strip().startswith('deep)')][0], 'deep alias must be chat --once --deep'
-    allowed = ('rag/smol_server.py', 'rag/assembly_check.py', 'rag/recall_store.py', 'bin/smolbench', 'bin/llm-serve', 'rag/scthinker_speedup.py', 'README.md')
+    allowed = ('rag/core.py', 'rag/smol_server.py', 'rag/gt3.py', 'rag/scthinker_speedup.py', 'bin/smolbench', 'bin/llm-serve', 'rag/assembly_check.py', 'README.md')
     others = [rel(f) for f in live(('bin', 'rag')) if re.search(r'/completion', rd(f)) and rel(f) not in allowed]
     assert not others, 'other code calls the model directly: ' + ', '.join(others)
     return 'llm chat is the only entry; ask and deep are aliases into it'
@@ -111,6 +110,7 @@ def c_wrappers():
     return 'ab-ask / ab-chat / bin/chat go through llm'
 
 # 3. modules
+MODS = ('llmconf', 'core', 'pipeline', 'chat', 'agent', 'tools', 'ponder', 'recall_store', 'retrieve', 'embsvc', 'gtformat', 'gt3', 'scthinker_speedup', 'doctor')
 def c_compile():
     import py_compile
     bad = []

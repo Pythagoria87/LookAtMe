@@ -1,6 +1,6 @@
 """Agent stage of dap's one pipeline (rag/pipeline.py): parse_output, save_note, run_turn (one tool call per turn).
 
-The model ends its turn with exactly one block:  ANSWER:\n<text>   or   TOOL:\n{"name": "save_note", ...}
+The model ends its turn with exactly one block:  ANSWER:\\n<text>   or   TOOL:\\n{"name": "save_note", ...}
 save_note writes a v3 note (kb/v3) through the growth recipe in gt3/gtcli.py (home #3.2)
 and rebuilds kb/snippets.dat.
 """

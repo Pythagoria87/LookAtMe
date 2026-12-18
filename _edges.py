@@ -134,7 +134,7 @@ def infer(nid, title, defn, body, source_texts=None, user_text=False):
     except Exception as e: _log(f'recall failed ({type(e).__name__})')
     S, vec = _store()
     try: me = note_vec(title, defn)
-    except Exception as e: me = None
+    except Exception: me = None
     rel_p10 = (_base('related')['cos_q'] or [0.0] * 101)[10]
     out = []
     for cid, src in cands.items():

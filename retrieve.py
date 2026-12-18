@@ -1,5 +1,5 @@
 """retrieve: chat/embedding server utilities (server_up, http_json, server_rss) for dap. Retrieval itself is
-rag/gt3.py (v3 store); the pre-refactor hybrid/keyword/planner code is in the box archive (/workspace/dap-archive/)."""
+rag/gt3.py (v3 store); the pre-refactor hybrid/keyword/planner code is in the box archive (/workspace/dap-archive)."""
 import json, os, re, sqlite3, struct, subprocess, sys, tempfile, time, urllib.request
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import llmconf
@@ -59,7 +59,7 @@ def server_rss():
                 if line.startswith('VmRSS:'):
                     out[name] = int(line.split()[1]) / 1024.0
                     break
-        except (FileNotFoundError, ValueError, ProcessLookupError, PermissionError, OSError):
+        except (FileNotFoundError, ValueError, ProcessLookupError, OSError):
             pass
     return out
 
